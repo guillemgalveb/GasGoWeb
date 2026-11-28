@@ -20,6 +20,7 @@
   display: flex;
   gap: .75rem;
   overflow-anchor: none;
+  margin-bottom: 2.75rem;
 }
 
 .product {
@@ -144,11 +145,6 @@
 .product[data-product="gasgo"] .product-logo {
   padding: 0;
   max-height: clamp(3rem, 8vw, 6rem);
-}
-
-.product-note {
-  margin: 1rem 0 2.75rem;
-  font-size: .89rem;
 }
 
 @media (max-width: 47rem) {

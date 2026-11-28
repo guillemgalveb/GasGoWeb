@@ -369,7 +369,7 @@ body {
   outline-color: var(--yellow);
 }
 
-.plans-vehicles {
+.plans-quantity-icons {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -382,7 +382,7 @@ body {
   font-weight: 700;
 }
 
-.plans-vehicles svg {
+.plans-quantity-icons svg {
   width: 1.55rem;
   height: 1.55rem;
   fill: none;

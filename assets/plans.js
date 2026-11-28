@@ -2,21 +2,23 @@ const form = document.querySelector('.plans-profiles');
 const rates = [...form.querySelectorAll('[data-rates]')];
 const screens = [...form.querySelectorAll('[data-screen]')];
 const back = form.querySelector('.plans-back');
-const vehicles = form.querySelector('.plans-vehicles');
+const quantityIcons = form.querySelector('.plans-quantity-icons');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const icons = [
+const pumpIcon = 'M3 21h12M5 21V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17M5 11h8m0 3h2a2 2 0 0 1 2 2v1a2 2 0 1 0 4 0V9l-3-3m3 6h-2V9';
+const vehicleIcons = [
   'M3 12l2-5h14l2 5v7h-2v-2H5v2H3zm0 0h18M6 14h2m8 0h2',
   'M4 6h4l2 3h4l2-3h4M7 12l2-3h6l2 3-3 2h-4zm3 2v6h4v-6M10 11h4',
   'M3 19V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12h-2v-2H5v2zm0-7h18M6 14h2m8 0h2',
   'M3 19V5h18v14h-2v-2H5v2zm0-8h18m-15 3h2m8 0h2M10 14h4',
 ];
 let stage = 'audience';
-let shownVehicles = -1;
+let shownIcons;
 
-function updateVehicles(count) {
-  vehicles.hidden = current === 'estacion';
-  if (current === 'estacion' || count === shownVehicles) return;
-  shownVehicles = count;
+function updateQuantityIcons(count) {
+  const pumps = current === 'estacion';
+  if (shownIcons?.count === count && shownIcons.pumps === pumps) return;
+  shownIcons = { count, pumps };
+  const icons = pumps ? [pumpIcon] : vehicleIcons;
   const limit = 24;
   const marks = Array.from({ length: Math.min(count, limit) }, (_, index) => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -31,7 +33,7 @@ function updateVehicles(count) {
     rest.textContent = '+' + (count - limit).toLocaleString('es-ES');
     marks.push(rest);
   }
-  vehicles.replaceChildren(...marks);
+  quantityIcons.replaceChildren(...marks);
 }
 
 const quantity = form.querySelector('#plans-quantity');
@@ -86,7 +88,7 @@ function update() {
       offer.querySelector('.plan-pick').setAttribute('aria-pressed', selected);
     }
   }
-  updateVehicles(count);
+  updateQuantityIcons(count);
   return count;
 }
 

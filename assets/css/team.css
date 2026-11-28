@@ -1,3 +1,11 @@
+.team-page {
+  scrollbar-width: none;
+}
+
+.team-page::-webkit-scrollbar {
+  display: none;
+}
+
 .team-story {
   --team-background: #082a24;
   background: var(--team-background);

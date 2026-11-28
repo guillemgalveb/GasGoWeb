@@ -39,7 +39,7 @@ function paint(now) {
 function rearWheels(x, y) {
   const cos = Math.cos(angle);
   const sin = Math.sin(angle);
-  return [[11, 36], [34, 37]].map(([wheelX, wheelY]) => {
+  return [[11, 41.8], [34, 43]].map(([wheelX, wheelY]) => {
     const dx = wheelX - 23;
     const dy = wheelY - 7;
     return { x: x + dx * cos - dy * sin, y: y + dx * sin + dy * cos };
@@ -65,7 +65,7 @@ function track(event) {
     canvas.setAttribute('aria-hidden', 'true');
     ctx = canvas.getContext('2d');
     if (!ctx) return;
-    car = new Image(44, 48);
+    car = new Image(44, 56);
     car.src = new URL('./images/cursor-car.svg', import.meta.url);
     car.alt = '';
     car.className = 'cursor-car';
