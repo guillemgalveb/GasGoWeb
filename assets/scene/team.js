@@ -138,7 +138,7 @@ function start() {
     camera.aspect = view.clientWidth / Math.max(1, view.clientHeight);
     const distance = 6.6 / Math.min(1, camera.aspect / 1.06);
     camera.position.set(0, 1.48, -distance);
-    camera.lookAt(0, .95, 0);
+    camera.lookAt(0, .95 + distance * .15, 0);
     camera.updateProjectionMatrix();
     renderer.setSize(view.clientWidth, view.clientHeight, false);
     queue();

@@ -22,8 +22,8 @@
 
 .team-view {
   position: absolute;
-  inset: 0 0 0 29%;
-  background: var(--team-background) url('../images/equipo-humano.webp') center / cover no-repeat;
+  inset: 0;
+  background: var(--team-background) url('../images/equipo-humano.webp') center 70% / contain no-repeat;
 }
 
 .team-view canvas {
@@ -40,7 +40,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #082a24 23%, #082a24b3 36%, transparent 56%);
+  background: linear-gradient(180deg, #082a2480, transparent 48%);
 }
 
 .team-chapters {
@@ -50,18 +50,15 @@
 
 .team-chapter {
   display: flex;
-  align-items: center;
-  min-height: 83svh;
-  padding: 2rem var(--station-edge);
-}
-
-.team-chapter:first-child,
-.team-finale {
+  align-items: flex-start;
+  justify-content: center;
   min-height: 100svh;
+  padding: clamp(1rem, 5svh, 3.5rem) var(--station-edge) 2rem;
 }
 
 .team-copy {
-  width: min(100%, 29rem);
+  width: min(100%, 37rem);
+  text-align: center;
   padding: clamp(.85rem, 2vw, 1.4rem);
   border-radius: .6rem;
   background: #06251feb;
@@ -71,7 +68,7 @@
 .team-copy h2 {
   margin: 0;
   color: var(--yellow);
-  font-size: clamp(2rem, 5vw, 4rem);
+  font-size: clamp(1.75rem, 4.4vw, 3.25rem);
   line-height: 1.03;
   letter-spacing: -.04em;
 }
@@ -89,38 +86,17 @@
   text-underline-offset: .25em;
 }
 
-.team-finale {
-  align-items: end;
-  justify-content: center;
-  padding-bottom: 8svh;
-}
-
 .team-finale .team-copy {
   width: fit-content;
   padding-inline: 2rem;
-  text-align: center;
 }
 
 @media (max-width: 47rem) {
-  .team-stage::after {
-    background: linear-gradient(0deg, #082a24 22%, transparent 58%);
-  }
-
-  .team-view {
-    inset: 0 0 22%;
-  }
-
   .team-chapter {
-    align-items: end;
-    min-height: 96svh;
-    padding-bottom: 7svh;
-  }
-
-  .team-chapter:first-child {
-    padding-bottom: 19svh;
+    padding-top: 1rem;
   }
 
   .team-copy {
-    padding: 1rem;
+    padding: .85rem;
   }
 }
