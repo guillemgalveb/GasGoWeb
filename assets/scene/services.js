@@ -3,7 +3,11 @@ import { entryCamera, fuelBays, fuelX, paymentColumn, serviceBay } from './layou
 export const services = [
   {
     name: 'Identificación inteligente',
-    description: 'Al llegar a la estación, las cámaras de identificación leen su matrícula, el modelo y color de su vehículo. Estos datos los envían al servidor de Gas&Go y detectan si es usuario o no de la aplicación. En caso de que usted ya sea usuario de Gas&Go se procedería con el siguiente paso.',
+    points: [
+      'Al llegar, las cámaras leen la matrícula e identifican el modelo y el color del vehículo.',
+      'El servidor de Gas&Go recibe esos datos y comprueba si el conductor usa la aplicación.',
+      'Si ya es usuario de Gas&Go, el proceso continúa con el siguiente paso.',
+    ],
     discover: true,
     anchor: [fuelX(entryCamera.position.x), entryCamera.position.y + .15, entryCamera.position.z + .35],
     target: [fuelX(entryCamera.position.x), entryCamera.position.y, entryCamera.position.z],
@@ -12,7 +16,11 @@ export const services = [
   },
   {
     name: 'Detección del surtidor',
-    description: 'Al estacionar delante de un surtidor deberá activar el bluethoot del móvil para que Gas&Go detecte en qué surtidor ha estacionado. Una vez la aplicación lo detecta sin problemas podemos proceder al siguiente paso.',
+    points: [
+      'Al estacionar frente a un surtidor, active el Bluetooth del móvil.',
+      'Gas&Go identifica en qué surtidor se ha estacionado.',
+      'Si la detección se completa correctamente, el proceso continúa.',
+    ],
     anchor: [fuelX(fuelBays.left.x), 3.02, fuelBays.left.z + .38],
     target: [fuelX(fuelBays.left.x), 1.55, fuelBays.left.z + .17],
     angle: [3, 2.4, 9],
@@ -20,7 +28,10 @@ export const services = [
   },
   {
     name: 'Repostaje inteligente',
-    description: 'Con el surtidor detectado la aplicación realiza un precargo de 150€ a la tarjeta vinculada a la aplicación. Si no hay ningún error se desbloquea el surtidor y usted ya puede repostar.',
+    points: [
+      'Tras detectar el surtidor, la aplicación realiza un precargo de 150 € en la tarjeta vinculada.',
+      'Si no hay ningún error, el surtidor se desbloquea y ya puede repostar.',
+    ],
     anchor: [fuelX(fuelBays.right.x), 3.02, fuelBays.right.z + .38],
     target: [fuelX(fuelBays.right.x), 1.55, fuelBays.right.z + .17],
     angle: [1.5, 2.2, 9],
@@ -28,7 +39,10 @@ export const services = [
   },
   {
     name: 'Pago automático',
-    description: 'Una vez finalizado el repostaje, el cargo inicial de 150€ se ajusta al cargo del repostaje realizado. Ya puede continuar con su viaje, sin llevar targetas encima, sin complicaciones y sin tardar más tiempo de la cuenta.',
+    points: [
+      'Al finalizar, el precargo de 150 € se ajusta al importe del repostaje.',
+      'Ya puede continuar el viaje sin llevar tarjetas, sin complicaciones y sin perder más tiempo.',
+    ],
     anchor: [paymentColumn.x, 3.37, paymentColumn.z + .55],
     target: [paymentColumn.x, 2.28, paymentColumn.z + .3],
     angle: [3.25, 1.2, 8],
@@ -36,7 +50,10 @@ export const services = [
   },
   {
     name: 'Recarga eléctrica',
-    description: 'El sistema de Gas&Go también está disponible para puntos de recarga autorizados realizando el mismo método que con un vehículo con motor de combustión.',
+    points: [
+      'Gas&Go también está disponible en puntos de recarga autorizados.',
+      'El proceso es el mismo que para un vehículo con motor de combustión.',
+    ],
     anchor: [13.9, 3.1, 1.75],
     target: [13.1, 1.55, 1.6],
     angle: [4.7, 2.6, 8.4],
@@ -45,7 +62,10 @@ export const services = [
   {
     name: 'Servicios complementarios - Take&Go',
     brand: 'takego',
-    description: 'Take&Go es un servicio complementario de Gas&Go. Si es usuario de Take&Go disfruta de poder automatizar la compra de productos que realice al entrar en el supermercado o restaurante de la estación de servicio.',
+    points: [
+      'Take&Go es un servicio complementario de Gas&Go.',
+      'Si usa Take&Go, puede automatizar sus compras en el supermercado o el restaurante de la estación.',
+    ],
     complementary: true,
     anchor: [3.65, 5.2, -5.6],
     target: [.5, 2.2, -5.95],
@@ -55,7 +75,10 @@ export const services = [
   {
     name: 'Servicios complementarios - Service&Go',
     brand: 'servicego',
-    description: 'Service&Go es un servicio complementario de Gas&Go. Si es usuario de Service&Go disfruta de poder hacer uso de otros servicios de la gasolinera como el aire para inchar las ruedas sin necesidad de llevar monedas encima.',
+    points: [
+      'Service&Go es un servicio complementario de Gas&Go.',
+      'Si usa Service&Go, puede acceder a servicios de la estación, como el inflado de neumáticos, sin llevar monedas.',
+    ],
     complementary: true,
     anchor: [serviceBay.x, 5.55, serviceBay.z + 1.5],
     target: [serviceBay.x, 1.4, serviceBay.z + .35],

@@ -79,7 +79,11 @@ function select(index, trigger, follow = false) {
   else panel.removeAttribute('data-brand');
   panelLogo.hidden = !service.brand;
   title.textContent = service.name;
-  description.textContent = service.description;
+  description.replaceChildren(...service.points.map(point => {
+    const item = document.createElement('li');
+    item.textContent = point;
+    return item;
+  }));
   description.hidden = false;
   discover.hidden = !service.discover;
   tour.hidden = true;

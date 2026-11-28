@@ -289,7 +289,21 @@
   font-size: .92rem;
 }
 
-.station-more p {
+.station-description,
+.station-more ul {
+  padding-inline-start: 1.15rem;
+}
+
+.station-description li + li,
+.station-more li + li {
+  margin-top: .35rem;
+}
+
+.station-description li::marker {
+  color: var(--service-secondary, var(--yellow));
+}
+
+.station-more ul {
   margin: .35rem 0 0;
 }
 
