@@ -4,6 +4,7 @@ import { motorcycle } from './vehicles.js';
 
 const chapterList = [...document.querySelectorAll('[data-team-progress]')];
 const story = document.querySelector('.team-story');
+const header = document.querySelector('.site-header');
 const view = document.querySelector('.team-view');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const up = new T.Vector3(0, 1, 0);
@@ -84,6 +85,13 @@ function roadway(scene) {
   }
 }
 
+function syncHeaderHeight() {
+  document.documentElement.style.setProperty('--team-header-height', `${header.offsetHeight}px`);
+}
+
+syncHeaderHeight();
+new ResizeObserver(syncHeaderHeight).observe(header);
+
 function start() {
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl2', { antialias: true });
@@ -113,7 +121,7 @@ function start() {
 
   function update() {
     frame = 0;
-    const travel = Math.max(0, -story.getBoundingClientRect().top);
+    const travel = Math.max(0, header.offsetHeight - story.getBoundingClientRect().top);
     const stops = chapterList.map(chapter => chapter.offsetTop);
     let index = stops.findIndex(stop => travel < stop);
     if (index < 0) index = stops.length - 1;

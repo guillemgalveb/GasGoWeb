@@ -1,4 +1,6 @@
 .team-page {
+  --team-header-height: 0px;
+  scroll-padding-top: var(--team-header-height);
   scrollbar-width: none;
 }
 
@@ -6,7 +8,14 @@
   display: none;
 }
 
+.team-page .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 51;
+}
+
 .team-story {
+  --team-stage-height: max(1px, 100svh - var(--team-header-height));
   --team-background: #082a24;
   background: var(--team-background);
   color: var(--mint);
@@ -14,8 +23,8 @@
 
 .team-stage {
   position: sticky;
-  top: 0;
-  height: 100svh;
+  top: var(--team-header-height);
+  height: var(--team-stage-height);
   overflow: hidden;
   pointer-events: none;
 }
@@ -45,14 +54,14 @@
 
 .team-chapters {
   position: relative;
-  margin-top: -100svh;
+  margin-top: calc(-1 * var(--team-stage-height));
 }
 
 .team-chapter {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  min-height: 100svh;
+  min-height: var(--team-stage-height);
   padding: clamp(1rem, 5svh, 3.5rem) var(--station-edge) 2rem;
 }
 
