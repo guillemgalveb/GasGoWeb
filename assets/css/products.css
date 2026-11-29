@@ -16,6 +16,25 @@
   font-size: clamp(1rem, 2vw, 1.2rem);
 }
 
+.products-guide {
+  --product-primary: var(--green);
+  --product-tertiary: var(--mint);
+  display: flex;
+  align-items: center;
+  gap: .5rem .85rem;
+  margin-top: 1.15rem;
+}
+
+.products-guide h2 {
+  margin: 0;
+  color: var(--green);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.products-guide a {
+  flex: none;
+}
+
 .products {
   display: flex;
   gap: .75rem;
@@ -118,7 +137,8 @@
   gap: .5rem .85rem;
 }
 
-.product-actions a {
+.product-actions a,
+.products-guide a {
   font-weight: 700;
   padding: .4rem .65rem;
   border: 1px solid var(--product-primary);
