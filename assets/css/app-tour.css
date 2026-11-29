@@ -394,7 +394,17 @@
   max-height: 3rem;
 }
 
-.app-choice[aria-controls="tour-gasgo"] img,
+.app-choice[aria-controls="tour-gasgo"] {
+  padding: 0;
+  background: var(--green);
+}
+
+.app-choice[aria-controls="tour-gasgo"] img {
+  width: 100%;
+  max-height: none;
+  border-radius: .5rem;
+}
+
 .app-choice[aria-controls="tour-dashboard"] img {
   padding: .2rem .4rem;
   border-radius: .3rem;
@@ -428,10 +438,11 @@
 }
 
 .app-tour[data-app="takego"] .app-tour-screen {
-  inset: 3.94% auto auto 51.45%;
-  width: 42%;
-  height: 71.43%;
-  border-radius: 10% / 4.7%;
+  inset: 3.61% auto auto 51.09%;
+  width: 42.91%;
+  height: 72.18%;
+  border-radius: 0;
+  mask: url('../images/app-tour/takego-screen-mask.png') center / 100% 100% no-repeat;
 }
 
 .app-tour[data-app="servicego"] .app-tour-screen {
@@ -454,10 +465,6 @@
 .app-tour[data-app="takego"] .app-tour-phone,
 .app-tour[data-app="dashboard"] .app-tour-phone {
   transform: translateX(-5%);
-}
-
-.app-tour-enlarge {
-  text-underline-offset: .2em;
 }
 
 @media (max-width: 40rem) {

@@ -16,7 +16,6 @@ function setup(tour) {
   const visual = tour.querySelector('.app-tour-visual');
   const phone = visual.querySelector('.app-tour-screen');
   const preview = visual.querySelector('.reference-phone-content');
-  const enlarge = visual.querySelector('.app-tour-enlarge');
   const fittedScreen = tour.matches('[data-app]:not([data-app="dashboard"])');
   let current = 0;
   let transition;
@@ -36,13 +35,10 @@ function setup(tour) {
     next.setAttribute('aria-disabled', String(index === steps.length - 1));
     const data = steps[index].dataset;
     if (phone) {
-      const screen = new URL(`./images/app-tour/${data.screen}.webp`, import.meta.url);
-      const display = fittedScreen
-        ? new URL(`./images/app-tour/${data.screen}-display.webp`, import.meta.url)
-        : screen;
+      const suffix = fittedScreen ? '-display' : '';
+      const display = new URL(`./images/app-tour/${data.screen}${suffix}.webp`, import.meta.url);
       if (phone.src !== display.href) phone.src = display;
       phone.alt = data.alt;
-      enlarge.href = screen;
     } else {
       visual.dataset.tone = data.tone;
       preview.querySelector('path').setAttribute('d', icons[data.icon]);
