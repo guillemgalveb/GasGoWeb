@@ -16,11 +16,7 @@ function setup(tour) {
   const visual = tour.querySelector('.app-tour-visual');
   const phone = visual.querySelector('.app-tour-screen');
   const preview = visual.querySelector('.reference-phone-content');
-  const screens = phone && steps.map(({ dataset }) => {
-    const image = new Image();
-    image.src = new URL(`./images/app-tour/${dataset.screen}.webp`, import.meta.url);
-    return image.src;
-  });
+  const enlarge = visual.querySelector('.app-tour-enlarge');
   let current = 0;
   let transition;
   let touch;
@@ -39,8 +35,10 @@ function setup(tour) {
     next.setAttribute('aria-disabled', String(index === steps.length - 1));
     const data = steps[index].dataset;
     if (phone) {
-      phone.src = screens[index];
+      const screen = new URL(`./images/app-tour/${data.screen}.webp`, import.meta.url);
+      if (phone.src !== screen.href) phone.src = screen;
       phone.alt = data.alt;
+      enlarge.href = screen;
     } else {
       visual.dataset.tone = data.tone;
       preview.querySelector('path').setAttribute('d', icons[data.icon]);
@@ -84,3 +82,15 @@ function setup(tour) {
 }
 
 document.querySelectorAll('.app-tour, .reference-tour').forEach(setup);
+
+const choices = [...document.querySelectorAll('.app-choice')];
+for (const choice of choices) {
+  choice.addEventListener('click', () => {
+    const wasExpanded = choice.getAttribute('aria-expanded') === 'true';
+    for (const option of choices) {
+      const expanded = option === choice && !wasExpanded;
+      option.setAttribute('aria-expanded', String(expanded));
+      document.getElementById(option.getAttribute('aria-controls')).hidden = !expanded;
+    }
+  });
+}

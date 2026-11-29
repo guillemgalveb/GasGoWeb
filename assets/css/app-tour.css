@@ -14,11 +14,11 @@
   padding-block: clamp(2.75rem, 8vw, 6rem);
 }
 
-.app-tour-intro h1 {
+.app-tour-intro h2 {
   margin: 0;
-  max-width: 10ch;
+  max-width: 16ch;
   color: var(--yellow);
-  font-size: clamp(3rem, 6.5vw, 5.8rem);
+  font-size: clamp(2.75rem, 5.5vw, 5rem);
   letter-spacing: -.065em;
   line-height: .94;
 }
@@ -137,7 +137,7 @@
   min-height: 10rem;
 }
 
-.app-tour-steps h2 {
+.app-tour-steps h3 {
   display: inline;
   margin: 0;
   font-size: clamp(1.65rem, 3vw, 2.55rem);
@@ -181,7 +181,7 @@
     display: block;
   }
 
-  .app-tour-intro h1 {
+  .app-tour-intro h2 {
     max-width: none;
   }
 
@@ -345,5 +345,127 @@
 
   .reference-visual {
     margin: 0;
+  }
+}
+
+.app-picker {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.app-picker h1 {
+  margin: 0;
+  color: var(--green);
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.app-picker p {
+  margin: .75rem 0 1.4rem;
+}
+
+.app-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .65rem;
+}
+
+.app-choice {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .35rem;
+  min-height: 6.75rem;
+  padding: .65rem;
+  border: 2px solid var(--line);
+  border-radius: .65rem;
+  background: var(--service-tertiary, white);
+  color: var(--green);
+  font: inherit;
+  font-weight: 750;
+}
+
+.app-choice img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 3rem;
+}
+
+.app-choice[aria-controls="tour-gasgo"] img,
+.app-choice[aria-controls="tour-dashboard"] img {
+  padding: .2rem .4rem;
+  border-radius: .3rem;
+  background: var(--green);
+}
+
+.app-choice[aria-expanded="true"] {
+  border-color: var(--service-primary, var(--green));
+  box-shadow: inset 0 -.2rem var(--service-secondary, var(--yellow));
+}
+
+.app-choice:focus-visible {
+  outline: 3px solid var(--service-primary, var(--green));
+  outline-offset: 3px;
+}
+
+.app-tour[data-brand="takego"] {
+  background: #291711;
+}
+
+.app-tour[data-brand="servicego"] {
+  background: #091f3c;
+}
+
+.app-tour[data-brand="takego"] .app-tour-visual {
+  background: radial-gradient(ellipse, #744b29, #3d251a 53%, #291711 76%);
+}
+
+.app-tour[data-brand="servicego"] .app-tour-visual {
+  background: radial-gradient(ellipse, #254f79, #102f50 53%, #091f3c 76%);
+}
+
+.app-tour-screen {
+  object-fit: contain;
+  background: #fff;
+}
+
+.app-tour[data-app="takego"] .app-tour-screen {
+  inset: 3.94% auto auto 51.45%;
+  width: 42%;
+  height: 71.43%;
+}
+
+.app-tour[data-app="servicego"] .app-tour-screen {
+  inset: 3.94% auto auto 14.14%;
+  width: 41.2%;
+  height: 71.43%;
+}
+
+.app-tour[data-app="dashboard"] .app-tour-screen {
+  inset: 7.22% auto auto 22.85%;
+  width: 69.89%;
+  height: 52.12%;
+  border-radius: 1.5%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 7% 100%, 12% 94%, 14% 89%, 14% 85%, 12% 82%, 8% 82%, 0 87%);
+}
+
+.app-tour[data-app="takego"] .app-tour-phone,
+.app-tour[data-app="dashboard"] .app-tour-phone {
+  transform: translateX(-5%);
+}
+
+.app-tour-enlarge {
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 40rem) {
+  .app-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-choice {
+    min-height: 5rem;
   }
 }

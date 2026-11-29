@@ -287,17 +287,26 @@ body {
   overflow-wrap: anywhere;
 }
 
-.plans-installation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .2rem .6rem;
-  justify-content: space-between;
-  padding-top: .55rem;
-  font-size: .9rem;
+.plans-price-label:not([hidden]) {
+  display: block;
+  font-weight: 650;
 }
 
-.plans-installation output {
+.plans-result .plans-installation {
+  margin-top: .65rem;
+}
+
+.plan-client {
+  z-index: 1;
+  display: inline-block;
+  margin: .45rem 0 .55rem;
+  padding: .42rem .75rem;
+  border-radius: .35rem;
+  background: var(--yellow);
+  color: var(--green);
+  font-size: .9rem;
   font-weight: 750;
+  text-decoration: none;
 }
 
 @media (max-width: 43rem) {

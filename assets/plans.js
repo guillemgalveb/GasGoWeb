@@ -42,6 +42,7 @@ const stepButtons = [...form.querySelectorAll('[data-adjust]')];
 const extras = [...form.querySelectorAll('.plans-extras input')];
 const planName = form.querySelector('.plans-result-name');
 const monthly = form.querySelector('#plans-monthly');
+const monthlyLabel = monthly.previousElementSibling;
 const installation = form.querySelector('#plans-installation');
 const installationRow = installation.closest('p');
 const euros = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
@@ -77,6 +78,7 @@ function update() {
   const additional = extras.filter(input => input.checked).length;
   planName.textContent = current === 'particular' || current === 'autonomo' ? 'Plan ' + name : name;
   monthly.value = euros.format(base + additional);
+  monthlyLabel.hidden = setup === undefined;
   installationRow.hidden = setup === undefined;
   installation.value = setup === undefined ? '' : euros.format(setup);
   stepButtons[0].disabled = count <= profile.minimum;

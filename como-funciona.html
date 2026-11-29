@@ -7,6 +7,8 @@
     <link rel="icon" href="assets/images/logo-gg.webp" type="image/webp">
     <link rel="stylesheet" href="assets/css/site.css">
     <link rel="stylesheet" href="assets/css/app-tour.css">
+    <link rel="stylesheet" href="assets/css/specular.css">
+    <script type="module" src="assets/specular.js"></script>
     <script type="module" src="assets/cursor-trail.js"></script>
     <script type="module" src="assets/app-tour.js"></script>
   </head>
@@ -28,194 +30,378 @@
     </header>
 
     <main>
-      <section class="app-tour" aria-labelledby="pasos">
-        <div class="container app-tour-layout">
-          <div class="app-tour-intro">
-            <h1 id="pasos">Cómo funciona</h1>
-            <p>Del surtidor al recibo. Acompaña a un motorista en una parada con la app de Gas&amp;Go.</p>
-          </div>
-          <nav class="app-tour-nav" aria-label="Pasos del recorrido" hidden>
-            <button type="button" data-tour-step="0">Entrada</button>
-            <button type="button" data-tour-step="1">Estación</button>
-            <button type="button" data-tour-step="2">Surtidor</button>
-            <button type="button" data-tour-step="3">Repostaje</button>
-            <button type="button" data-tour-step="4">Recibo</button>
-          </nav>
-          <div class="app-tour-visual" aria-label="Vistas del prototipo de Gas&amp;Go">
-            <div class="app-tour-phone">
-              <img class="app-tour-hand" src="assets/images/app-tour/mano.webp" width="960" height="1270" alt="" aria-hidden="true">
-              <img class="app-tour-screen" src="assets/images/app-tour/bienvenida.webp" width="585" height="1200" alt="Bienvenida de Gas&amp;Go con las opciones de iniciar sesión y registrarse.">
-            </div>
-            <p class="app-tour-caption">Pantallas del prototipo · sin cargos reales</p>
-          </div>
-          <div class="app-tour-content">
-            <ol class="app-tour-steps" aria-live="polite">
-              <li data-screen="bienvenida" data-alt="Bienvenida de Gas&amp;Go con las opciones de iniciar sesión y registrarse.">
-                <h2>Tu moto, lista para la próxima parada</h2>
-                <p>Entra en Gas&amp;Go y vincula tu vehículo y tu método de pago para tenerlos listos antes de llegar al surtidor.</p>
-              </li>
-              <li data-screen="estacion" data-alt="Ficha de GAS&amp;GO Demo con los combustibles, la disponibilidad y la opción de abrir el surtidor.">
-                <h2>Elige dónde parar</h2>
-                <p>Consulta las estaciones y su disponibilidad. En la de demostración puedes ver los precios, los puntos libres y abrir el surtidor virtual desde su ficha.</p>
-              </li>
-              <li data-screen="confirmacion" data-alt="Aviso de confirmación del surtidor 02 para la moto vinculada.">
-                <h2>Comprueba el surtidor</h2>
-                <p>Gas&amp;Go intenta verificar la proximidad automáticamente. En esta parada, la app te pide confirmar que estás frente al surtidor 02 antes de autorizarlo.</p>
-              </li>
-              <li data-screen="autorizado" data-alt="Ficha de la estación con el aviso Surtidor autorizado.">
-                <h2>Reposta</h2>
-                <p>Con el surtidor autorizado, ya puedes usar la manguera. En el prototipo, el suministro se controla desde el simulador que se abre al iniciar la operación.</p>
-              </li>
-              <li data-screen="historial" data-alt="Historial de la app con la operación de repostaje y el acceso a su recibo.">
-                <h2>El recibo te espera en Historial</h2>
-                <p>Al terminar, Gas&amp;Go registra el importe del suministro y guarda el recibo en Historial. Puedes seguir tu viaje y consultarlo más tarde.</p>
-              </li>
-            </ol>
-            <div class="app-tour-controls" hidden>
-              <button type="button" data-tour-move="-1" aria-label="Paso anterior"><span aria-hidden="true">←</span></button>
-              <output class="app-tour-count" aria-label="Progreso del recorrido"></output>
-              <button type="button" data-tour-move="1" aria-label="Paso siguiente"><span aria-hidden="true">→</span></button>
-            </div>
-            <a class="app-tour-link" href="https://rbayes-upc.github.io/GAS-GO/index.html">Abrir la app de Gas&amp;Go <span aria-hidden="true">↗</span></a>
-          </div>
+      <section class="container app-picker" aria-labelledby="pasos">
+        <h1 id="pasos">Cómo funciona</h1>
+        <p>Elige un producto para recorrer las pantallas del prototipo.</p>
+        <div class="app-choices" aria-label="Productos" role="group">
+          <button type="button" class="app-choice specular" aria-expanded="false" aria-controls="tour-gasgo">
+            <img src="assets/images/gasgo-wordmark.webp" alt="Gas&amp;Go">
+          </button>
+          <button type="button" class="app-choice specular" aria-expanded="false" aria-controls="tour-dashboard">
+            <img src="assets/images/logo-gg.webp" alt="Gas&amp;Go"><span>Dashboard</span>
+          </button>
+          <button type="button" class="app-choice specular" aria-expanded="false" aria-controls="tour-takego" data-brand="takego">
+            <img src="assets/images/takego-logo.webp" alt="Take&amp;Go">
+          </button>
+          <button type="button" class="app-choice specular" aria-expanded="false" aria-controls="tour-servicego" data-brand="servicego">
+            <img src="assets/images/servicego-logo.webp" alt="Service&amp;Go">
+          </button>
         </div>
+        <noscript><p>Activa JavaScript para explorar los recorridos.</p></noscript>
       </section>
 
-      <section class="container methods" aria-labelledby="methods-title">
-        <h2 id="methods-title">Las tres formas de autorizar y pagar con Gas&amp;Go</h2>
-        <div class="reference-tour">
-          <nav class="app-tour-nav" aria-label="Métodos de autorización" hidden>
-            <button type="button" data-tour-step="0">Automático</button>
-            <button type="button" data-tour-step="1">Confirmación</button>
-            <button type="button" data-tour-step="2">NFC o QR</button>
-          </nav>
-          <div class="reference-visual app-tour-visual" hidden aria-hidden="true">
-            <div class="reference-phone">
-              <div class="reference-phone-brand"><img src="assets/images/logo-gg.webp" alt="" width="720" height="355"></div>
-              <div class="reference-phone-content">
-                <svg class="reference-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path></path></svg>
-                <strong class="reference-title"></strong>
-                <p class="reference-message"></p>
-                <span class="reference-action"></span>
+      <div id="tour-gasgo" class="app-product-panel" hidden>
+        <section class="app-tour" data-app="gasgo" aria-labelledby="gasgo-tour-title">
+          <div class="container app-tour-layout">
+            <div class="app-tour-intro">
+              <h2 id="gasgo-tour-title">Gas&amp;Go</h2>
+              <p>Repostaje y recarga</p>
+            </div>
+            <nav class="app-tour-nav" aria-label="Pasos de Gas&amp;Go" hidden>
+              <button type="button" data-tour-step="0">Registro</button>
+              <button type="button" data-tour-step="1">Mapa</button>
+              <button type="button" data-tour-step="2">Comparador</button>
+              <button type="button" data-tour-step="3">Vehículo</button>
+              <button type="button" data-tour-step="4">Historial</button>
+            </nav>
+            <div class="app-tour-visual" aria-label="Vistas del prototipo de Gas&amp;Go">
+              <div class="app-tour-phone">
+                <img class="app-tour-hand" src="assets/images/app-tour/mano.webp" width="960" height="1270" alt="" loading="lazy">
+                <img class="app-tour-screen" src="assets/images/app-tour/gasgo-1.webp" alt="Pantalla de entrada de la app Gas&amp;Go." loading="lazy">
+              </div>
+              <p class="app-tour-caption"><a class="app-tour-enlarge" href="assets/images/app-tour/gasgo-1.webp" target="_blank" rel="noopener">Ampliar captura <span aria-hidden="true">↗</span></a></p>
+            </div>
+            <div class="app-tour-content">
+              <ol class="app-tour-steps" aria-live="polite">
+                <li data-screen="gasgo-1" data-alt="Pantalla de entrada de la app Gas&amp;Go.">
+                  <h3>Crea tu cuenta</h3>
+                  <p>Regístrate en Gas&amp;Go o entra con tu cuenta para acceder a la aplicación.</p>
+                </li>
+                <li data-screen="gasgo-2" data-alt="Mapa de estaciones y accesos de la pantalla principal.">
+                  <h3>Encuentra una estación</h3>
+                  <p>Consulta el mapa interactivo de gasolineras y puntos de recarga cercanos. Desde la pantalla principal también puedes acceder al resto de funciones.</p>
+                </li>
+                <li data-screen="gasgo-3" data-alt="Ficha de la estación y opciones del comparador.">
+                  <h3>Compara antes de salir</h3>
+                  <p>Compara precios, disponibilidad, tiempo medio de repostaje y opciones de recarga. Aplica filtros y consulta la ruta a la estación elegida.</p>
+                </li>
+                <li data-screen="gasgo-4" data-alt="Pantalla para añadir y registrar un vehículo.">
+                  <h3>Registra tu vehículo</h3>
+                  <p>Añade tu vehículo desde el apartado de registro. Este paso permite vincularlo a tu cuenta para usar el servicio.</p>
+                </li>
+                <li data-screen="gasgo-5" data-alt="Historial de repostajes y resumen de gastos.">
+                  <h3>Consulta tus repostajes</h3>
+                  <p>Revisa tus repostajes y el resumen de gasto para saber cuánto llevas gastado en combustible.</p>
+                </li>
+              </ol>
+              <div class="app-tour-controls" hidden>
+                <button type="button" data-tour-move="-1" aria-label="Paso anterior"><span aria-hidden="true">←</span></button>
+                <output class="app-tour-count" aria-label="Progreso del recorrido"></output>
+                <button type="button" data-tour-move="1" aria-label="Paso siguiente"><span aria-hidden="true">→</span></button>
+              </div>
+              <a class="app-tour-link" href="https://rbayes-upc.github.io/GAS-GO/index.html">Abrir Gas&amp;Go <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="container methods" aria-labelledby="methods-title">
+          <h2 id="methods-title">Las tres formas de autorizar y pagar con Gas&amp;Go</h2>
+          <div class="reference-tour">
+            <nav class="app-tour-nav" aria-label="Métodos de autorización" hidden>
+              <button type="button" data-tour-step="0">Automático</button>
+              <button type="button" data-tour-step="1">Confirmación</button>
+              <button type="button" data-tour-step="2">NFC o QR</button>
+            </nav>
+            <div class="reference-visual app-tour-visual" hidden aria-hidden="true">
+              <div class="reference-phone">
+                <div class="reference-phone-brand"><img src="assets/images/logo-gg.webp" alt="" width="720" height="355"></div>
+                <div class="reference-phone-content">
+                  <svg class="reference-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path></path></svg>
+                  <strong class="reference-title"></strong>
+                  <p class="reference-message"></p>
+                  <span class="reference-action"></span>
+                </div>
+              </div>
+              <p class="app-tour-caption">Ilustración del flujo de Gas&amp;Go</p>
+            </div>
+            <div class="reference-copy">
+              <div class="methods-grid reference-steps" aria-live="polite">
+                <article data-icon="signal" data-preview="Surtidor autorizado" data-message="Identidad y proximidad verificadas" data-action-label="Listo para repostar" data-tone="success">
+                  <h3>Método A · Automático</h3>
+                  <p class="method-tech">BLE + UWB + token firmado</p>
+                  <p>La app detecta al usuario y el surtidor mediante Bluetooth de baja energía (BLE) y banda ultraancha (UWB). Si se verifican la identidad y la proximidad, el repostaje y el pago se gestionan sin intervención adicional del conductor.</p>
+                </article>
+                <article data-icon="pump" data-preview="Confirma el surtidor" data-message="Comprueba que estás junto al surtidor detectado" data-action-label="Confirmar surtidor" data-tone="warning">
+                  <h3>Método B · Confirmación</h3>
+                  <p class="method-tech">BLE + token firmado + confirmación manual</p>
+                  <p>Si la app no puede verificar automáticamente la proximidad, pide al conductor que confirme el surtidor detectado antes de continuar con el pago.</p>
+                </article>
+                <article data-icon="qr" data-preview="Verificación alternativa" data-message="Acerca el móvil al lector NFC o escanea el QR del surtidor" data-action-label="Identificar por NFC o QR" data-tone="warning">
+                  <h3>Método C · Alternativo</h3>
+                  <p class="method-tech">NFC o QR dinámico</p>
+                  <p>Si los métodos anteriores no funcionan, el conductor puede identificarse y completar el proceso acercando el móvil al lector NFC o escaneando el QR dinámico del surtidor.</p>
+                </article>
+              </div>
+              <div class="app-tour-controls" hidden>
+                <button type="button" data-tour-move="-1" aria-label="Paso anterior"><span aria-hidden="true">←</span></button>
+                <output class="app-tour-count" aria-label="Progreso del recorrido"></output>
+                <button type="button" data-tour-move="1" aria-label="Paso siguiente"><span aria-hidden="true">→</span></button>
               </div>
             </div>
-            <p class="app-tour-caption">Ilustración del flujo de Gas&amp;Go</p>
           </div>
-          <div class="reference-copy">
-            <div class="methods-grid reference-steps" aria-live="polite">
-              <article data-icon="signal" data-preview="Surtidor autorizado" data-message="Identidad y proximidad verificadas" data-action-label="Listo para repostar" data-tone="success">
-                <h3>Método A · Automático</h3>
-                <p class="method-tech">BLE + UWB + token firmado</p>
-                <p>La app detecta al usuario y el surtidor mediante Bluetooth de baja energía (BLE) y banda ultraancha (UWB). Si se verifican la identidad y la proximidad, el repostaje y el pago se gestionan sin intervención adicional del conductor.</p>
-              </article>
-              <article data-icon="pump" data-preview="Confirma el surtidor" data-message="Comprueba que estás junto al surtidor detectado" data-action-label="Confirmar surtidor" data-tone="warning">
-                <h3>Método B · Confirmación</h3>
-                <p class="method-tech">BLE + token firmado + confirmación manual</p>
-                <p>Si la app no puede verificar automáticamente la proximidad, pide al conductor que confirme el surtidor detectado antes de continuar con el pago.</p>
-              </article>
-              <article data-icon="qr" data-preview="Verificación alternativa" data-message="Acerca el móvil al lector NFC o escanea el QR del surtidor" data-action-label="Identificar por NFC o QR" data-tone="warning">
-                <h3>Método C · Alternativo</h3>
-                <p class="method-tech">NFC o QR dinámico</p>
-                <p>Si los métodos anteriores no funcionan, el conductor puede identificarse y completar el proceso acercando el móvil al lector NFC o escaneando el QR dinámico del surtidor.</p>
-              </article>
+        </section>
+        <section class="container methods scenarios" aria-labelledby="scenarios-title">
+          <h2 id="scenarios-title">¿Qué pasaría si?</h2>
+          <div class="reference-tour">
+            <nav class="app-tour-nav" aria-label="Incidencias del repostaje" hidden>
+              <button type="button" data-tour-step="0">Sin detección</button>
+              <button type="button" data-tour-step="1">Bluetooth o UWB</button>
+              <button type="button" data-tour-step="2">Surtidor incorrecto</button>
+              <button type="button" data-tour-step="3">Pago rechazado</button>
+              <button type="button" data-tour-step="4">Sin conexión</button>
+              <button type="button" data-tour-step="5">Fallo de NFC o QR</button>
+            </nav>
+            <div class="reference-visual app-tour-visual" hidden aria-hidden="true">
+              <div class="reference-phone">
+                <div class="reference-phone-brand"><img src="assets/images/logo-gg.webp" alt="" width="720" height="355"></div>
+                <div class="reference-phone-content">
+                  <svg class="reference-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path></path></svg>
+                  <strong class="reference-title"></strong>
+                  <p class="reference-message"></p>
+                  <span class="reference-action"></span>
+                </div>
+              </div>
+              <p class="app-tour-caption">Ilustración del flujo de Gas&amp;Go</p>
             </div>
-            <div class="app-tour-controls" hidden>
-              <button type="button" data-tour-move="-1" aria-label="Paso anterior"><span aria-hidden="true">←</span></button>
-              <output class="app-tour-count" aria-label="Progreso del recorrido"></output>
-              <button type="button" data-tour-move="1" aria-label="Paso siguiente"><span aria-hidden="true">→</span></button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="container methods scenarios" aria-labelledby="scenarios-title">
-        <h2 id="scenarios-title">¿Qué pasaría si?</h2>
-        <div class="reference-tour">
-          <nav class="app-tour-nav" aria-label="Incidencias del repostaje" hidden>
-            <button type="button" data-tour-step="0">Sin detección</button>
-            <button type="button" data-tour-step="1">Bluetooth o UWB</button>
-            <button type="button" data-tour-step="2">Surtidor incorrecto</button>
-            <button type="button" data-tour-step="3">Pago rechazado</button>
-            <button type="button" data-tour-step="4">Sin conexión</button>
-            <button type="button" data-tour-step="5">Fallo de NFC o QR</button>
-          </nav>
-          <div class="reference-visual app-tour-visual" hidden aria-hidden="true">
-            <div class="reference-phone">
-              <div class="reference-phone-brand"><img src="assets/images/logo-gg.webp" alt="" width="720" height="355"></div>
-              <div class="reference-phone-content">
-                <svg class="reference-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path></path></svg>
-                <strong class="reference-title"></strong>
-                <p class="reference-message"></p>
-                <span class="reference-action"></span>
+            <div class="reference-copy">
+              <div class="methods-grid reference-steps" aria-live="polite">
+                <article data-icon="signal" data-preview="Buscando surtidor" data-message="La aplicación no puede confirmar la proximidad" data-action-label="Confirmar manualmente" data-tone="warning">
+                  <h3>No se detecta el surtidor</h3>
+                  <dl>
+                    <dt>Qué pasa</dt>
+                    <dd>La app no puede validar la proximidad.</dd>
+                    <dt>Qué hace la app</dt>
+                    <dd>Activa el método B y pide que confirmes manualmente el surtidor detectado.</dd>
+                  </dl>
+                </article>
+                <article data-icon="signal" data-preview="Conexión de proximidad desactivada" data-message="Activa Bluetooth o UWB para completar la detección" data-action-label="Continuar con otro método" data-tone="warning">
+                  <h3>Bluetooth o UWB desactivado</h3>
+                  <dl>
+                    <dt>Qué pasa</dt>
+                    <dd>La detección automática queda incompleta.</dd>
+                    <dt>Qué hace la app</dt>
+                    <dd>Muestra una alerta y explica cómo activar Bluetooth o UWB, o cómo continuar con otro método.</dd>
+                  </dl>
+                </article>
+                <article data-icon="pump" data-preview="El surtidor no coincide" data-message="La autorización queda bloqueada hasta verificar el surtidor" data-action-label="Validar el surtidor" data-tone="error">
+                  <h3>Surtidor incorrecto</h3>
+                  <dl>
+                    <dt>Qué pasa</dt>
+                    <dd>La identidad del usuario no coincide con el surtidor detectado.</dd>
+                    <dt>Qué hace la app</dt>
+                    <dd>Bloquea la apertura automática y solicita una validación manual antes de continuar.</dd>
+                  </dl>
+                </article>
+                <article data-icon="card" data-preview="Pago rechazado" data-message="La operación queda en pausa" data-action-label="Cambiar método de pago" data-tone="error">
+                  <h3>Pago rechazado</h3>
+                  <dl>
+                    <dt>Qué pasa</dt>
+                    <dd>La tarjeta o el método de pago no autoriza la operación.</dd>
+                    <dt>Qué hace la app</dt>
+                    <dd>Pausa el proceso, avisa del error y permite cambiar el método de pago o reintentar.</dd>
+                  </dl>
+                </article>
+                <article data-icon="signal" data-preview="Reconectando…" data-message="La sesión se conserva mientras se intenta recuperar la conexión" data-action-label="Usar NFC o QR" data-tone="warning">
+                  <h3>Sin conexión o señal débil</h3>
+                  <dl>
+                    <dt>Qué pasa</dt>
+                    <dd>Se interrumpe la comunicación con el sistema.</dd>
+                    <dt>Qué hace la app</dt>
+                    <dd>Conserva la sesión unos segundos e intenta reconectar. Si sigue sin conexión, ofrece NFC o QR como alternativa.</dd>
+                  </dl>
+                </article>
+                <article data-icon="qr" data-preview="Verificación alternativa fallida" data-message="Sigue las instrucciones de la estación" data-action-label="Repostaje tradicional" data-tone="error">
+                  <h3>NFC o QR no funciona</h3>
+                  <dl>
+                    <dt>Qué pasa</dt>
+                    <dd>Falla el método alternativo.</dd>
+                    <dt>Qué hace la app</dt>
+                    <dd>Deriva al proceso tradicional y muestra instrucciones para completar el repostaje con seguridad.</dd>
+                  </dl>
+                </article>
+              </div>
+              <div class="app-tour-controls" hidden>
+                <button type="button" data-tour-move="-1" aria-label="Paso anterior"><span aria-hidden="true">←</span></button>
+                <output class="app-tour-count" aria-label="Progreso del recorrido"></output>
+                <button type="button" data-tour-move="1" aria-label="Paso siguiente"><span aria-hidden="true">→</span></button>
               </div>
             </div>
-            <p class="app-tour-caption">Ilustración del flujo de Gas&amp;Go</p>
           </div>
-          <div class="reference-copy">
-            <div class="methods-grid reference-steps" aria-live="polite">
-              <article data-icon="signal" data-preview="Buscando surtidor" data-message="La aplicación no puede confirmar la proximidad" data-action-label="Confirmar manualmente" data-tone="warning">
-                <h3>No se detecta el surtidor</h3>
-                <dl>
-                  <dt>Qué pasa</dt>
-                  <dd>La app no puede validar la proximidad.</dd>
-                  <dt>Qué hace la app</dt>
-                  <dd>Activa el método B y pide que confirmes manualmente el surtidor detectado.</dd>
-                </dl>
-              </article>
-              <article data-icon="signal" data-preview="Conexión de proximidad desactivada" data-message="Activa Bluetooth o UWB para completar la detección" data-action-label="Continuar con otro método" data-tone="warning">
-                <h3>Bluetooth o UWB desactivado</h3>
-                <dl>
-                  <dt>Qué pasa</dt>
-                  <dd>La detección automática queda incompleta.</dd>
-                  <dt>Qué hace la app</dt>
-                  <dd>Muestra una alerta y explica cómo activar Bluetooth o UWB, o cómo continuar con otro método.</dd>
-                </dl>
-              </article>
-              <article data-icon="pump" data-preview="El surtidor no coincide" data-message="La autorización queda bloqueada hasta verificar el surtidor" data-action-label="Validar el surtidor" data-tone="error">
-                <h3>Surtidor incorrecto</h3>
-                <dl>
-                  <dt>Qué pasa</dt>
-                  <dd>La identidad del usuario no coincide con el surtidor detectado.</dd>
-                  <dt>Qué hace la app</dt>
-                  <dd>Bloquea la apertura automática y solicita una validación manual antes de continuar.</dd>
-                </dl>
-              </article>
-              <article data-icon="card" data-preview="Pago rechazado" data-message="La operación queda en pausa" data-action-label="Cambiar método de pago" data-tone="error">
-                <h3>Pago rechazado</h3>
-                <dl>
-                  <dt>Qué pasa</dt>
-                  <dd>La tarjeta o el método de pago no autoriza la operación.</dd>
-                  <dt>Qué hace la app</dt>
-                  <dd>Pausa el proceso, avisa del error y permite cambiar el método de pago o reintentar.</dd>
-                </dl>
-              </article>
-              <article data-icon="signal" data-preview="Reconectando…" data-message="La sesión se conserva mientras se intenta recuperar la conexión" data-action-label="Usar NFC o QR" data-tone="warning">
-                <h3>Sin conexión o señal débil</h3>
-                <dl>
-                  <dt>Qué pasa</dt>
-                  <dd>Se interrumpe la comunicación con el sistema.</dd>
-                  <dt>Qué hace la app</dt>
-                  <dd>Conserva la sesión unos segundos e intenta reconectar. Si sigue sin conexión, ofrece NFC o QR como alternativa.</dd>
-                </dl>
-              </article>
-              <article data-icon="qr" data-preview="Verificación alternativa fallida" data-message="Sigue las instrucciones de la estación" data-action-label="Repostaje tradicional" data-tone="error">
-                <h3>NFC o QR no funciona</h3>
-                <dl>
-                  <dt>Qué pasa</dt>
-                  <dd>Falla el método alternativo.</dd>
-                  <dt>Qué hace la app</dt>
-                  <dd>Deriva al proceso tradicional y muestra instrucciones para completar el repostaje con seguridad.</dd>
-                </dl>
-              </article>
+          <p class="scenarios-objective">El objetivo es dar una respuesta clara, segura y rápida ante cada incidencia.</p>
+        </section>
+      </div>
+      <div id="tour-dashboard" class="app-product-panel" hidden>
+        <section class="app-tour" data-app="dashboard" aria-labelledby="dashboard-tour-title">
+          <div class="container app-tour-layout">
+            <div class="app-tour-intro">
+              <h2 id="dashboard-tour-title">Gas&amp;Go Dashboard</h2>
+              <p>Gas&amp;Go Insights</p>
             </div>
-            <div class="app-tour-controls" hidden>
-              <button type="button" data-tour-move="-1" aria-label="Paso anterior"><span aria-hidden="true">←</span></button>
-              <output class="app-tour-count" aria-label="Progreso del recorrido"></output>
-              <button type="button" data-tour-move="1" aria-label="Paso siguiente"><span aria-hidden="true">→</span></button>
+            <nav class="app-tour-nav" aria-label="Pasos de Gas&amp;Go Dashboard" hidden>
+              <button type="button" data-tour-step="0">Filtros</button>
+              <button type="button" data-tour-step="1">Indicadores</button>
+              <button type="button" data-tour-step="2">Incidencias</button>
+              <button type="button" data-tour-step="3">Sesión</button>
+              <button type="button" data-tour-step="4">Exportación</button>
+            </nav>
+            <div class="app-tour-visual" aria-label="Vistas del prototipo de Gas&amp;Go Dashboard">
+              <div class="app-tour-phone">
+                <img class="app-tour-hand" src="assets/images/app-tour/mano-dashboard.webp" width="744" height="637" alt="" loading="lazy">
+                <img class="app-tour-screen" src="assets/images/app-tour/dashboard-1.webp" alt="Vista de selección de la estación y el periodo." loading="lazy">
+              </div>
+              <p class="app-tour-caption"><a class="app-tour-enlarge" href="assets/images/app-tour/dashboard-1.webp" target="_blank" rel="noopener">Ampliar captura <span aria-hidden="true">↗</span></a></p>
+            </div>
+            <div class="app-tour-content">
+              <ol class="app-tour-steps" aria-live="polite">
+                <li data-screen="dashboard-1" data-alt="Vista de selección de la estación y el periodo.">
+                  <h3>Elige la estación y el periodo</h3>
+                  <p>Selecciona la estación y el periodo que quieres analizar. Los filtros se aplican a todo el panel.</p>
+                </li>
+                <li data-screen="dashboard-2" data-alt="Visión general con indicadores y operaciones.">
+                  <h3>Revisa los indicadores</h3>
+                  <p>Consulta las sesiones iniciadas, las operaciones completadas, las autorizaciones automáticas y el importe asociado al servicio.</p>
+                </li>
+                <li data-screen="dashboard-3" data-alt="Listado de incidencias del servicio.">
+                  <h3>Localiza una incidencia</h3>
+                  <p>Cuando detectes un problema en el recorrido, abre Incidencias del servicio y localiza los avisos de la estación.</p>
+                </li>
+                <li data-screen="dashboard-4" data-alt="Detalle de la sesión afectada con sus eventos.">
+                  <h3>Investiga la sesión afectada</h3>
+                  <p>Abre la sesión desde el aviso y revisa sus eventos. En el ejemplo, el repostaje acabó, pero la factura quedó sin generar.</p>
+                </li>
+                <li data-screen="dashboard-5" data-alt="Listado de sesiones con opciones de seguimiento y exportación.">
+                  <h3>Haz seguimiento y exporta</h3>
+                  <p>Marca el aviso para hacer seguimiento y exporta las sesiones filtradas en CSV para continuar el análisis.</p>
+                </li>
+              </ol>
+              <div class="app-tour-controls" hidden>
+                <button type="button" data-tour-move="-1" aria-label="Paso anterior"><span aria-hidden="true">←</span></button>
+                <output class="app-tour-count" aria-label="Progreso del recorrido"></output>
+                <button type="button" data-tour-move="1" aria-label="Paso siguiente"><span aria-hidden="true">→</span></button>
+              </div>
+              <a class="app-tour-link" href="https://rbayes-upc.github.io/GAS-GO/dashboard/">Abrir Gas&amp;Go Dashboard <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-        </div>
-        <p class="scenarios-objective">El objetivo es dar una respuesta clara, segura y rápida ante cada incidencia.</p>
-      </section>
+        </section>
+      </div>
+      <div id="tour-takego" class="app-product-panel" hidden>
+        <section class="app-tour" data-app="takego" data-brand="takego" aria-labelledby="takego-tour-title">
+          <div class="container app-tour-layout">
+            <div class="app-tour-intro">
+              <h2 id="takego-tour-title">Take&amp;Go</h2>
+              <p>Compra en la estación</p>
+            </div>
+            <nav class="app-tour-nav" aria-label="Pasos de Take&amp;Go" hidden>
+              <button type="button" data-tour-step="0">Registro</button>
+              <button type="button" data-tour-step="1">Entrada</button>
+              <button type="button" data-tour-step="2">Cesta</button>
+              <button type="button" data-tour-step="3">Pago</button>
+              <button type="button" data-tour-step="4">Factura</button>
+            </nav>
+            <div class="app-tour-visual" aria-label="Vistas del prototipo de Take&amp;Go">
+              <div class="app-tour-phone">
+                <img class="app-tour-hand" src="assets/images/app-tour/mano-takego.webp" width="550" height="686" alt="" loading="lazy">
+                <img class="app-tour-screen" src="assets/images/app-tour/takego-1.webp" alt="Pantalla de entrada de Take&amp;Go." loading="lazy">
+              </div>
+              <p class="app-tour-caption"><a class="app-tour-enlarge" href="assets/images/app-tour/takego-1.webp" target="_blank" rel="noopener">Ampliar captura <span aria-hidden="true">↗</span></a></p>
+            </div>
+            <div class="app-tour-content">
+              <ol class="app-tour-steps" aria-live="polite">
+                <li data-screen="takego-1" data-alt="Pantalla de entrada de Take&amp;Go.">
+                  <h3>Crea tu cuenta</h3>
+                  <p>Regístrate en Take&amp;Go para utilizar la compra sin pasar por caja.</p>
+                </li>
+                <li data-screen="takego-2" data-alt="Vista de acceso al establecimiento de Take&amp;Go.">
+                  <h3>Entra en la tienda</h3>
+                  <p>El sistema te reconoce y autoriza el acceso al establecimiento sin pedirte que te identifiques manualmente.</p>
+                </li>
+                <li data-screen="takego-3" data-alt="Cesta digital con los productos seleccionados.">
+                  <h3>Elige tus productos</h3>
+                  <p>Recoge los productos que quieras. La app los añade automáticamente a tu cesta digital.</p>
+                </li>
+                <li data-screen="takego-4" data-alt="Confirmación del pago de la compra.">
+                  <h3>Sal sin pasar por caja</h3>
+                  <p>Al salir, el sistema comprueba los productos de la cesta y procesa el pago automáticamente.</p>
+                </li>
+                <li data-screen="takego-5" data-alt="Factura digital de una compra en Take&amp;Go.">
+                  <h3>Consulta y descarga la factura</h3>
+                  <p>Recibe la confirmación de compra y consulta o descarga la factura digital desde la aplicación.</p>
+                </li>
+              </ol>
+              <div class="app-tour-controls" hidden>
+                <button type="button" data-tour-move="-1" aria-label="Paso anterior"><span aria-hidden="true">←</span></button>
+                <output class="app-tour-count" aria-label="Progreso del recorrido"></output>
+                <button type="button" data-tour-move="1" aria-label="Paso siguiente"><span aria-hidden="true">→</span></button>
+              </div>
+              <a class="app-tour-link" href="https://rbayes-upc.github.io/GAS-GO/take-go/">Abrir Take&amp;Go <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div id="tour-servicego" class="app-product-panel" hidden>
+        <section class="app-tour" data-app="servicego" data-brand="servicego" aria-labelledby="servicego-tour-title">
+          <div class="container app-tour-layout">
+            <div class="app-tour-intro">
+              <h2 id="servicego-tour-title">Service&amp;Go</h2>
+              <p>Lavado e inflado</p>
+            </div>
+            <nav class="app-tour-nav" aria-label="Pasos de Service&amp;Go" hidden>
+              <button type="button" data-tour-step="0">Registro</button>
+              <button type="button" data-tour-step="1">Servicio</button>
+              <button type="button" data-tour-step="2">Activación</button>
+              <button type="button" data-tour-step="3">Uso</button>
+              <button type="button" data-tour-step="4">Factura</button>
+            </nav>
+            <div class="app-tour-visual" aria-label="Vistas del prototipo de Service&amp;Go">
+              <div class="app-tour-phone">
+                <img class="app-tour-hand" src="assets/images/app-tour/mano-servicego.webp" width="580" height="686" alt="" loading="lazy">
+                <img class="app-tour-screen" src="assets/images/app-tour/servicego-1.webp" alt="Pantalla de entrada de Service&amp;Go." loading="lazy">
+              </div>
+              <p class="app-tour-caption"><a class="app-tour-enlarge" href="assets/images/app-tour/servicego-1.webp" target="_blank" rel="noopener">Ampliar captura <span aria-hidden="true">↗</span></a></p>
+            </div>
+            <div class="app-tour-content">
+              <ol class="app-tour-steps" aria-live="polite">
+                <li data-screen="servicego-1" data-alt="Pantalla de entrada de Service&amp;Go.">
+                  <h3>Crea tu cuenta</h3>
+                  <p>Regístrate en Service&amp;Go para acceder a los servicios complementarios de la estación.</p>
+                </li>
+                <li data-screen="servicego-2" data-alt="Pantalla de selección y preparación del servicio.">
+                  <h3>Elige qué necesitas</h3>
+                  <p>Selecciona el lavado del vehículo o el inflado de los neumáticos.</p>
+                </li>
+                <li data-screen="servicego-3" data-alt="Vista del servicio de inflado y su estado de activación.">
+                  <h3>Habilita el equipo</h3>
+                  <p>El sistema te identifica, autoriza la operación y activa el equipo correspondiente.</p>
+                </li>
+                <li data-screen="servicego-4" data-alt="Pantalla de uso con el tiempo y el importe del servicio.">
+                  <h3>Consulta el importe en directo</h3>
+                  <p>Mientras utilizas el equipo, la app registra el tiempo de uso efectivo y muestra el importe acumulado.</p>
+                </li>
+                <li data-screen="servicego-5" data-alt="Resumen del servicio y acceso a la factura.">
+                  <h3>Termina y consulta la factura</h3>
+                  <p>Al finalizar, el sistema calcula el importe del servicio y genera una factura digital que puedes consultar y descargar.</p>
+                </li>
+              </ol>
+              <div class="app-tour-controls" hidden>
+                <button type="button" data-tour-move="-1" aria-label="Paso anterior"><span aria-hidden="true">←</span></button>
+                <output class="app-tour-count" aria-label="Progreso del recorrido"></output>
+                <button type="button" data-tour-move="1" aria-label="Paso siguiente"><span aria-hidden="true">→</span></button>
+              </div>
+              <a class="app-tour-link" href="https://rbayes-upc.github.io/GAS-GO/service-go/">Abrir Service&amp;Go <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">
