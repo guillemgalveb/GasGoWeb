@@ -8,7 +8,6 @@ export const services = [
       'El servidor de Gas&Go recibe esos datos y comprueba si el conductor usa la aplicación.',
       'Si ya es usuario de Gas&Go, el proceso continúa con el siguiente paso.',
     ],
-    discover: true,
     anchor: [fuelX(entryCamera.position.x), entryCamera.position.y + .15, entryCamera.position.z + .35],
     target: [fuelX(entryCamera.position.x), entryCamera.position.y, entryCamera.position.z],
     angle: [-4.4, -1.6, 8.4],

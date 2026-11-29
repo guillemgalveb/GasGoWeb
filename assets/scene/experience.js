@@ -5,7 +5,6 @@ const view = station.querySelector('.station-view');
 const panel = station.querySelector('.station-panel');
 const title = panel.querySelector('h2');
 const description = panel.querySelector('.station-description');
-const discover = panel.querySelector('.station-discover');
 const number = panel.querySelector('.station-number');
 const tour = panel.querySelector('.station-tour');
 const tourBack = panel.querySelector('.station-tour-back');
@@ -59,7 +58,6 @@ function showTour(trigger) {
   title.textContent = 'Tu recorrido con Gas&Go';
   number.hidden = true;
   description.hidden = true;
-  discover.hidden = true;
   tourBack.hidden = true;
   stepNav.hidden = true;
   tour.hidden = false;
@@ -85,7 +83,6 @@ function select(index, trigger, follow = false) {
     return item;
   }));
   description.hidden = false;
-  discover.hidden = !service.discover;
   tour.hidden = true;
   tourBack.hidden = !fromTour;
   stepNav.hidden = false;
