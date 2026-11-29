@@ -74,6 +74,7 @@
   width: 49.85%;
   height: 82.45%;
   border-radius: 12% / 5.5%;
+  object-fit: cover;
   background: var(--mint);
   user-select: none;
   -webkit-user-drag: none;
@@ -426,21 +427,18 @@
   background: radial-gradient(ellipse, #254f79, #102f50 53%, #091f3c 76%);
 }
 
-.app-tour-screen {
-  object-fit: contain;
-  background: #fff;
-}
-
 .app-tour[data-app="takego"] .app-tour-screen {
   inset: 3.94% auto auto 51.45%;
   width: 42%;
   height: 71.43%;
+  border-radius: 10% / 4.7%;
 }
 
 .app-tour[data-app="servicego"] .app-tour-screen {
   inset: 3.94% auto auto 14.14%;
   width: 41.2%;
   height: 71.43%;
+  border-radius: 10% / 4.7%;
 }
 
 .app-tour[data-app="dashboard"] .app-tour-screen {
@@ -448,6 +446,8 @@
   width: 69.89%;
   height: 52.12%;
   border-radius: 1.5%;
+  object-fit: contain;
+  background: #233731;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 7% 100%, 12% 94%, 14% 89%, 14% 85%, 12% 82%, 8% 82%, 0 87%);
 }
 

@@ -17,6 +17,7 @@ function setup(tour) {
   const phone = visual.querySelector('.app-tour-screen');
   const preview = visual.querySelector('.reference-phone-content');
   const enlarge = visual.querySelector('.app-tour-enlarge');
+  const fittedScreen = tour.matches('[data-app]:not([data-app="dashboard"])');
   let current = 0;
   let transition;
   let touch;
@@ -36,7 +37,10 @@ function setup(tour) {
     const data = steps[index].dataset;
     if (phone) {
       const screen = new URL(`./images/app-tour/${data.screen}.webp`, import.meta.url);
-      if (phone.src !== screen.href) phone.src = screen;
+      const display = fittedScreen
+        ? new URL(`./images/app-tour/${data.screen}-display.webp`, import.meta.url)
+        : screen;
+      if (phone.src !== display.href) phone.src = display;
       phone.alt = data.alt;
       enlarge.href = screen;
     } else {
